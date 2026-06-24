@@ -5,7 +5,7 @@
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 ### Core Git Operations
 - **Repository initialization** (`init`)
@@ -17,7 +17,7 @@
 - **Working directory status** (`status`)
 - **Branch management** (`branch`, `switch`)
 
-### 🌳 Merkle Tree Features
+### Merkle Tree Features
 - **Fast Change Detection:** O(1) working directory status using Merkle root comparison
 - **Efficient Branch Comparison:** Instantly compare two branches using Merkle roots
 - **Integrity Verification:** Detect corruption/tampering by recursively validating all objects
@@ -30,7 +30,7 @@ miniGit compare-branches main dev  # Compare branch contents
 
 ---
 
-## 📚 Data Structures & Algorithms
+## Data Structures & Algorithms
 
 - **std::map (Red-Black Tree):** Used for index and commit history (ordered, O(log n) lookup)
 - **Merkle Tree:** Used for fast change detection, branch comparison, and integrity verification
@@ -43,7 +43,7 @@ See [docs/internals.md](docs/internals.md) for format specs and rationale.
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 miniGit/
@@ -66,7 +66,7 @@ miniGit/
 
 ---
 
-## ⚙️ Building
+## Building
 
 Requires: C++20 compiler and optionally CMake 3.16+ (no external library dependencies!)
 
@@ -88,7 +88,7 @@ cd ..
 
 ---
 
-## 🧪 Testing
+## Testing
 
 miniGit includes a comprehensive test suite covering 19 test scenarios:
 ```bash
@@ -98,7 +98,7 @@ chmod +x tests/run_tests.sh
 
 ---
 
-## 🚀 Usage
+## Usage
 
 All commands are run relative to the project root directory via the compiled binary:
 ```bash
@@ -181,7 +181,7 @@ All commands are run relative to the project root directory via the compiled bin
 
 ---
 
-## 🌳 Merkle Tree Use Cases
+## Merkle Tree Use Cases
 
 1. **Quick Status Checks:** O(1) working directory status comparisons using Merkle root hashes.
 2. **Branch Comparison:** Instantly detect divergence between branches.
@@ -189,13 +189,13 @@ All commands are run relative to the project root directory via the compiled bin
 
 ---
 
-## 👥 Team & Documentation
+## Team & Documentation
 
 - **Internals:** [docs/internals.md](docs/internals.md) covers index format, object database, Merkle tree, and rationale.
 - **SHA-1 Implementation:** See [sha1.hpp](file:///Users/ivysingh/Desktop/miniGit/miniGit%20v2/include/sha1.hpp) for a fully documented cryptographic hash algorithm.
 
 ---
 
-## 📖 License
+## License
 
 MIT
