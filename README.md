@@ -58,8 +58,7 @@ miniGit/
 │   ├── merkle.cpp       # Merkle tree operations
 │   └── utils.cpp        # Utilities
 ├── docs/            # Documentation
-│   ├── internals.md      # Internal format/design
-│   └── TEAM_CONTRIBUTIONS.txt # Team commit breakdown
+│   └── internals.md      # Internal format/design
 ├── tests/           # Test suite
 │   └── run_tests.sh        # Comprehensive test script (19 tests)
 └── build/           # Build artifacts
@@ -69,85 +68,131 @@ miniGit/
 
 ## ⚙️ Building
 
-Requires: C++20 compiler, CMake 3.16+, OpenSSL (for SHA-1)
+Requires: C++20 compiler and optionally CMake 3.16+ (no external library dependencies!)
 
+### Method A: Direct Compilation (No CMake required)
+If you don't have CMake, you can compile directly using Clang or GCC:
 ```bash
-# Build instructions
+mkdir -p build
+clang++ -std=c++20 -Iinclude src/*.cpp -o build/miniGit
+```
+
+### Method B: Using CMake
+```bash
 mkdir -p build
 cd build
 cmake ..
 make
+cd ..
 ```
-Executable: `build/miniGit`
 
 ---
 
 ## 🧪 Testing
 
-miniGit includes a comprehensive test suite for all Merkle tree and core features:
-
+miniGit includes a comprehensive test suite covering 19 test scenarios:
 ```bash
-cd tests
-./run_tests.sh
+chmod +x tests/run_tests.sh
+./tests/run_tests.sh
 ```
-
-**Test Coverage (19 tests):**
-- ✅ Basic repository operations
-- ✅ Fast change detection
-- ✅ Efficient branch comparison
-- ✅ Integrity verification
-- ✅ Corruption detection
-- ✅ Empty repository handling
-- ✅ Branch comparison edge cases
-- ✅ Multiple file operations
 
 ---
 
 ## 🚀 Usage
 
+All commands are run relative to the project root directory via the compiled binary:
 ```bash
 ./build/miniGit <command> [options]
 ```
 
-### Common Commands
-
+### 1. Basic Repository Commands
 ```bash
-# Initialize a repository
-miniGit init
+# Initialize a new miniGit repository (.minigit/)
+./build/miniGit init
 
-# Add files to staging
-miniGit add <file>
+# Check working tree status (ignored files can be defined in .minigitignore)
+./build/miniGit status
 
-# Commit changes
-miniGit commit -m "message"
+# Stage a file for commit
+./build/miniGit add <file>
 
-# View history
-miniGit log
+# Record staged changes into history
+./build/miniGit commit -m "message"
 
-# Create and switch branches
-miniGit branch feature
-miniGit switch feature
+# Display commit log history
+./build/miniGit log
+```
 
-# Merkle tree operations
-miniGit verify-integrity
-miniGit compare-branches main feature
+### 2. Branching & Merging
+```bash
+# List or create branches
+./build/miniGit branch
+./build/miniGit branch <branch-name>
+
+# Switch tracking to another branch
+./build/miniGit switch <branch-name>
+
+# Checkout a branch or specific commit hash (detached HEAD)
+./build/miniGit checkout <commit-hash-or-branch-name>
+
+# Merge another branch into your current branch
+./build/miniGit merge <branch-name>
+```
+
+### 3. Stashing Area
+```bash
+# Stash current uncommitted changes away
+./build/miniGit stash save
+
+# List saved stash entries
+./build/miniGit stash list
+
+# Apply and drop the latest stash
+./build/miniGit stash pop
+```
+
+### 4. Merkle Tree & Integrity Features
+```bash
+# Verify the cryptographic integrity of all repo objects
+./build/miniGit verify-integrity
+
+# View the hierarchical Merkle Tree of the working directory
+./build/miniGit verify-tree --working-dir
+
+# View the Merkle Tree structure of a specific tree object hash
+./build/miniGit verify-tree <tree-hash>
+
+# Instantly compare two branches using their Merkle roots
+./build/miniGit compare-branches <branch1> <branch2>
+
+# Diff two tree hashes or compare working directory with a commit hash
+./build/miniGit diff-tree <tree-hash1> <tree-hash2>
+./build/miniGit diff-tree --working-dir <commit-hash>
+```
+
+### 5. Plumbing Commands (Debugging)
+```bash
+# Compute SHA-1 object ID of a file
+./build/miniGit hash-object <file>
+
+# Display content of a hashed object (blob, tree, or commit)
+./build/miniGit cat-file <hash>
 ```
 
 ---
 
 ## 🌳 Merkle Tree Use Cases
 
-1. **Quick Status Checks:** O(1) working directory status
-2. **Branch Comparison:** Instantly see if branches have diverged
-3. **Corruption Detection:** Verify repository integrity recursively
+1. **Quick Status Checks:** O(1) working directory status comparisons using Merkle root hashes.
+2. **Branch Comparison:** Instantly detect divergence between branches.
+3. **Corruption Detection:** Recursively verify repository integrity checking all hashes and files.
 
 ---
 
 ## 👥 Team & Documentation
 
-- **Team Contributions:** See [docs/TEAM_CONTRIBUTIONS.txt](docs/TEAM_CONTRIBUTIONS.txt) for a full breakdown of sequential commits and member roles.
 - **Internals:** [docs/internals.md](docs/internals.md) covers index format, object database, Merkle tree, and rationale.
-- **SHA-1 Implementation:** See `include/sha1.hpp` for a fully documented cryptographic hash algorithm.
+- **SHA-1 Implementation:** See [sha1.hpp](file:///Users/ivysingh/Desktop/miniGit/miniGit%20v2/include/sha1.hpp) for a fully documented cryptographic hash algorithm.
 
 ---
 

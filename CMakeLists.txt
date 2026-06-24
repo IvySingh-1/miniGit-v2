@@ -27,10 +27,6 @@ set(MINIGIT_SOURCES
 # The main entry point for our command-line tool
 add_executable(miniGit ${MINIGIT_SOURCES})
 
-# Link OpenSSL for SHA-1 hashing
-find_package(OpenSSL REQUIRED)
-target_link_libraries(miniGit PRIVATE OpenSSL::Crypto)
-
 # Include directory for header files
 target_include_directories(miniGit PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
